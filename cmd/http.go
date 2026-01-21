@@ -1,0 +1,22 @@
+package cmd
+
+import (
+	"log"
+
+	"ewallet-wallet/helpers"
+
+	"github.com/gin-gonic/gin"
+)
+
+func ServeHTTP() {
+	dependency := dependencyInject()
+
+	r := gin.Default()
+
+	route(r, dependency)
+
+	err := r.Run(":" + helpers.GetEnv("PORT", "8080"))
+	if err != nil {
+		log.Fatal(err)
+	}
+}
