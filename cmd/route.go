@@ -7,4 +7,5 @@ func route(r *gin.Engine, dependency Dependency) {
 
 	walletV1 := r.Group("/wallet/v1")
 	walletV1.POST("/create", dependency.WalletAPI.Create)
+	walletV1.PUT("/credit", dependency.MiddlewareValidateAuth, dependency.WalletAPI.CreditBalance)
 }
