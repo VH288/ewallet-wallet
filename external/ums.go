@@ -11,7 +11,9 @@ import (
 	"google.golang.org/grpc"
 )
 
-func ValidateToken(ctx context.Context, token string) (models.TokenData, error) {
+type External struct{}
+
+func (*External) ValidateToken(ctx context.Context, token string) (models.TokenData, error) {
 	var resp models.TokenData
 
 	conn, err := grpc.Dial("localhost:7000", grpc.WithInsecure())

@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"ewallet-wallet/external"
 	"ewallet-wallet/helpers"
 	"ewallet-wallet/internal/api"
 	"ewallet-wallet/internal/interfaces"
@@ -11,6 +12,7 @@ import (
 type Dependency struct {
 	HealthcheckAPI interfaces.IHealthcheckHandler
 	WalletAPI      interfaces.IWalletHandler
+	External       interfaces.IExternal
 }
 
 func dependencyInject() Dependency {
@@ -31,8 +33,11 @@ func dependencyInject() Dependency {
 		WalletService: walletSvc,
 	}
 
+	external := &external.External{}
+
 	return Dependency{
 		HealthcheckAPI: healthcheckAPI,
 		WalletAPI:      walletAPI,
+		External:       external,
 	}
 }

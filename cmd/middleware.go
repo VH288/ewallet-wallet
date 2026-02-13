@@ -3,7 +3,6 @@ package cmd
 import (
 	"net/http"
 
-	"ewallet-wallet/external"
 	"ewallet-wallet/helpers"
 
 	"github.com/gin-gonic/gin"
@@ -21,7 +20,7 @@ func (d *Dependency) MiddlewareValidateAuth(c *gin.Context) {
 		return
 	}
 
-	tokenData, err := external.ValidateToken(c.Request.Context(), auth)
+	tokenData, err := d.External.ValidateToken(c.Request.Context(), auth)
 	if err != nil {
 		log.Error(err)
 		helpers.SendResponseHTTP(c, http.StatusUnauthorized, "unauthorized", nil)

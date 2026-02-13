@@ -17,6 +17,14 @@ func (r *WalletRepo) CreateWallet(ctx context.Context, wallet *models.Wallet) er
 	return r.DB.Create(wallet).Error
 }
 
+func (r *WalletRepo) GetWalletByUserID(ctx context.Context, userID int) (models.Wallet, error) {
+	var resp models.Wallet
+
+	err := r.DB.Where("user_id = ?", userID).Last(&resp).Error
+
+	return resp, err
+}
+
 func (r *WalletRepo) UpdateBalance(ctx context.Context, userID int, amount float64) (models.Wallet, error) {
 	var wallet models.Wallet
 	err := r.DB.Transaction(func(tx *gorm.DB) error {
@@ -48,5 +56,17 @@ func (r *WalletRepo) GetWalletTransactionByReference(ctx context.Context, refere
 
 	err := r.DB.Where("reference = ?", reference).Last(&resp).Error
 
+	return resp, err
+}
+
+func (r *WalletRepo) GetWalletHistory(ctx context.Context, walletID int, offset int, limit int, transactionType string) ([]models.WalletTransaction, error) {
+	var resp []models.WalletTransaction
+
+	sql := r.DB
+	if transactionType != "" {
+		sql = sql.Where("wallet_transaction_type = ?", transactionType)
+	}
+
+	err := sql.Limit(limit).Offset(offset).Order("id DESC").Find(&resp).Error
 	return resp, err
 }
